@@ -5,7 +5,7 @@
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
-use std::process::{Command, ExitCode};
+use std::process::Command;
 
 /// Names run-parts accepts: alnum, `+`, `-`, `.`, `_`; must not start
 /// with `.`; no `..` component.
