@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-run-parts"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "Run-parts: execute scripts in a directory in lexical order with LSB status conventions"
+upstream = []
+
+[contract]
+provides = ["sigmaos-run-parts"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "runtime integration"
