@@ -8,16 +8,16 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-run-parts
 - **Description:** Run-parts: execute scripts in a directory in lexical order with LSB status conventions
-- **Implementation:** Rust crate — 2 source file(s), ~247 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~422 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
+- **Last commit:** Match real run-parts(8) name rules and option surface (2026-12-09)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-run-parts.git
-- **Unpushed commits:** 8
+- **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** sigmaos-run-parts
