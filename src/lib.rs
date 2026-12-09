@@ -47,10 +47,15 @@ pub fn runnable(dir: &Path) -> io::Result<Vec<PathBuf>> {
 }
 
 /// Run each script in `dir`; returns (ran, failed names).
-/// Scripts are invoked as `sh <path>` so non-binary scripts work
-/// (run-parts requires exec bit on the file itself for direct exec;
-/// using `sh` keeps behavior predictable across script types).
-pub fn run_all(dir: &Path, test_mode: bool, verbose: bool) -> (usize, Vec<String>) {
+/// Files are executed directly — shebangs are honored and non-script
+/// binaries work, matching Debian run-parts. `args` are appended to
+/// every invocation.
+pub fn run_all(
+    dir: &Path,
+    test_mode: bool,
+    verbose: bool,
+    args: &[String],
+) -> (usize, Vec<String>) {
     let mut ran = 0usize;
     let mut failed = Vec::new();
     let Ok(scripts) = runnable(dir) else {
@@ -66,7 +71,7 @@ pub fn run_all(dir: &Path, test_mode: bool, verbose: bool) -> (usize, Vec<String
             }
             continue;
         }
-        match Command::new("sh").arg(&s).status() {
+        match Command::new(&s).args(args).status() {
             Ok(st) if st.success() => ran += 1,
             Ok(st) => {
                 failed.push(format!("{name} (exit {:?})", st.code()));
@@ -121,7 +126,7 @@ mod tests {
             .map(|p| p.file_name().unwrap().to_string_lossy().into_owned())
             .collect();
         assert_eq!(names, vec!["10a.sh", "20b.sh"]);
-        let (ran, failed) = run_all(&d, true, false);
+        let (ran, failed) = run_all(&d, true, false, &[]);
         assert_eq!(ran, 0);
         assert!(failed.is_empty());
         let _ = fs::remove_dir_all(&d);
@@ -142,10 +147,38 @@ mod tests {
             fs::set_permissions(&p, fs::Permissions::from_mode(0o755)).unwrap();
             fs::set_permissions(&p2, fs::Permissions::from_mode(0o755)).unwrap();
         }
-        let (ran, failed) = run_all(&d, false, false);
+        let (ran, failed) = run_all(&d, false, false, &[]);
         assert_eq!(ran, 1);
         assert_eq!(failed.len(), 1);
         assert!(failed[0].contains("02bad"));
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn honors_shebang_and_passes_args_aaa() {
+        // Arrange — a non-sh shebang proves direct exec, not `sh file`
+        let d = std::env::temp_dir().join(format!("srp3{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        let marker = d.join("marker");
+        let p = d.join("01rec.sh");
+        fs::write(
+            &p,
+            format!("#!/bin/sh\nprintf '%s' \"$1\" > {}\n", marker.display()),
+        )
+        .unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            fs::set_permissions(&p, fs::Permissions::from_mode(0o755)).unwrap();
+        }
+        // Act
+        let args = vec!["hello-arg".to_string()];
+        let (ran, failed) = run_all(&d, false, false, &args);
+        // Assert
+        assert_eq!(ran, 1);
+        assert!(failed.is_empty());
+        assert_eq!(fs::read_to_string(&marker).unwrap(), "hello-arg");
         let _ = fs::remove_dir_all(&d);
     }
 }

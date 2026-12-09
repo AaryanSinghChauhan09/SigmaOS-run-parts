@@ -15,6 +15,7 @@ fn usage() -> ! {
          \x20  --test     list scripts without running\n\
          \x20  --verbose  print actions\n\
          \x20  -h         this help\n\
+         \x20 anything after <directory> is passed to every script\n\
          \x20 exit status: 0 all ok, 1 a script failed, 2 usage/dir error"
     );
     std::process::exit(2);
@@ -25,17 +26,19 @@ fn main() -> ExitCode {
     let mut test = false;
     let mut verbose = false;
     let mut dir: Option<PathBuf> = None;
+    let mut script_args: Vec<String> = Vec::new();
     for a in &args {
         match a.as_str() {
-            "--test" => test = true,
-            "--verbose" => verbose = true,
+            "--test" if dir.is_none() => test = true,
+            "--verbose" if dir.is_none() => verbose = true,
             "-h" | "--help" => usage(),
-            _ if a.starts_with('-') => usage(),
+            _ if a.starts_with('-') && dir.is_none() => usage(),
             _ => {
-                if dir.is_some() {
-                    usage();
+                if dir.is_none() {
+                    dir = Some(PathBuf::from(a));
+                } else {
+                    script_args.push(a.clone());
                 }
-                dir = Some(PathBuf::from(a));
             }
         }
     }
@@ -44,7 +47,7 @@ fn main() -> ExitCode {
         eprintln!("sigmaos-run-parts: {}: not a directory", dir.display());
         return ExitCode::from(2);
     }
-    let (ran, failed) = run_all(&dir, test, verbose);
+    let (ran, failed) = run_all(&dir, test, verbose, &script_args);
     for f in &failed {
         eprintln!("sigmaos-run-parts: {f}");
     }
