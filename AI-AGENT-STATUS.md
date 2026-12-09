@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-run-parts
 - **Description:** Run-parts: execute scripts in a directory in lexical order with LSB status conventions
-- **Implementation:** Rust crate — 2 source file(s), ~211 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~247 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (26 minutes ago)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** run-parts: Debian fidelity — direct exec + arg passthrough (3 hours ago)
+- **Working tree:** clean
 
 ## Connection status
 
