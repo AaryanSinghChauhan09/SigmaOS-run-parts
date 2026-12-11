@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-run-parts
 - **Description:** Run-parts: execute scripts in a directory in lexical order with LSB status conventions
-- **Implementation:** Rust crate — 2 source file(s), ~422 LOC
+- **Implementation:** Rust crate — 3 source file(s), ~2267 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh AI-AGENT-STATUS.md (generated status, connections, agent rules) (2026-12-09)
-- **Working tree:** clean
+- **Last commit:** Match real run-parts(8) name rules and option surface (2026-12-09)
+- **Working tree:** 5 uncommitted change(s)
 
 ## Connection status
 
@@ -25,14 +25,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## AI agent rules for future development
 
-Inspired by: debianutils
-- Study the named open-source counterpart(s) for interface,
-  edge-case, and packaging conventions; adopt what fits SigmaOS
-  identity and record deliberate divergences in the wiki.
-- Debian counterpart: follow Debian packaging and policy
-  conventions where applicable — maintainer-script ordering
-  (preinst/postinst/prerm/postrm), conffile handling,
-  menu/doc registration, and clean upgrade/downgrade paths.
+SigmaOS engineering baseline: SigmaOS engineering conventions.
+
 Fleet-wide rules (apply to every change in this repo):
 
 - SigmaOS-native code and docs only — no upstream project references;
