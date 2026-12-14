@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust crate — 3 source file(s), ~2267 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** Match real run-parts(8) name rules and option surface (2026-12-09)
-- **Working tree:** 5 uncommitted change(s)
+- **Last commit:** feat: rustix-based run-parts implementation (tests+clippy+fmt green) (2026-12-11)
+- **Working tree:** clean
 
 ## Connection status
 
