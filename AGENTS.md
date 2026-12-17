@@ -9,3 +9,7 @@ SigmaOS component. Automated agents must:
 ## Rules
 - Single `main` branch; GPL-3.0-or-later; no hardcoded secrets.
 - No stubs — real working code only.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-run-parts-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
