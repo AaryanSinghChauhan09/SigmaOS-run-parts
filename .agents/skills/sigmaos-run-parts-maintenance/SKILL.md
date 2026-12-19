@@ -1,6 +1,6 @@
 ---
 name: sigmaos-run-parts-maintenance
-description: Maintain SigmaOS-run-parts (system): Run-parts: execute scripts in a directory in lexical order with LSB status conventions
+description: "Maintain SigmaOS-run-parts (system): Run-parts: execute scripts in a directory in lexical order with LSB status conventions"
 ---
 
 # SigmaOS-run-parts Maintenance & Parity Skill
