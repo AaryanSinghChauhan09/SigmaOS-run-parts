@@ -18,7 +18,7 @@ use std::os::unix::ffi::OsStrExt;
 use std::os::unix::ffi::OsStringExt;
 use std::os::unix::fs::MetadataExt;
 use std::os::unix::io::{AsFd, OwnedFd};
-use std::os::unix::process::ExitStatusExt;
+use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::Path;
 use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::OnceLock;
@@ -915,8 +915,19 @@ fn run_part(prog: &OsStr, st: &mut State) {
     let mut out_r: Option<OwnedFd> = None;
     let mut err_r: Option<OwnedFd> = None;
 
-    let mut cmd = Command::new(prog);
-    cmd.args(&st.user_args);
+    // --new-session: spawn a re-exec helper that calls setsid(2) then
+    // execv(2)s the script. Command::pre_exec would need unsafe, which the
+    // crate forbids; the helper is the same process image so the child pid
+    // the parent waits on is unchanged.
+    let mut cmd = if st.new_session_mode {
+        let mut c = Command::new(setsid_helper_path());
+        c.arg(SETSID_TAG).arg(prog).args(&st.user_args);
+        c
+    } else {
+        let mut c = Command::new(prog);
+        c.args(&st.user_args);
+        c
+    };
     if let Some(stdin) = child_stdin(st) {
         cmd.stdin(stdin);
     }
@@ -1277,8 +1288,49 @@ fn try_help() -> ! {
     xexit(1);
 }
 
+// ---------------------------------------------------------------------------
+// --new-session helper: setsid(2) then execv(2), emulating the C child's
+// restore_signals()+setsid()+execv() path without unsafe pre_exec hooks.
+// ---------------------------------------------------------------------------
+
+/// Hidden argv tag marking a helper invocation; never advertised.
+const SETSID_TAG: &str = "--_run-parts-setsid-v1";
+
+fn setsid_helper_path() -> OsString {
+    env::current_exe()
+        .map(|p| p.into_os_string())
+        .unwrap_or_else(|_| OsString::from("/proc/self/exe"))
+}
+
+/// Helper entry point: `run-parts <SETSID_TAG> <prog> [args...]`.
+/// setsid() failure is ignored exactly like the C child; execv(2) failure
+/// produces the same diagnostic the C child emits before exit(1).
+fn setsid_helper(rest: &[OsString]) -> i32 {
+    let _ = rustix::process::setsid();
+    let prog = &rest[0];
+    let mut cmd = Command::new(prog);
+    cmd.args(&rest[1..]);
+    let e = cmd.exec();
+    let mut m = b"run-parts: failed to exec ".to_vec();
+    m.extend_from_slice(prog.as_os_str().as_bytes());
+    m.extend_from_slice(b": ");
+    m.extend_from_slice(&strerror(errno_of(&e)));
+    m.push(b'\n');
+    err_bytes(&m);
+    flush_stdout();
+    1
+}
+
 /// Entry point mirroring main(): returns the process exit status.
 pub fn run(argv0: &OsStr, args: &[OsString]) -> i32 {
+    // Internal helper path — checked before getopt so the tag can never be
+    // mistaken for a user option.
+    if args.first().map(|a| a.as_os_str().as_bytes()) == Some(SETSID_TAG.as_bytes())
+        && args.len() >= 2
+    {
+        return setsid_helper(&args[1..]);
+    }
+
     // umask(022) happens before option processing.
     rustix::process::umask(Mode::from(0o22));
 
