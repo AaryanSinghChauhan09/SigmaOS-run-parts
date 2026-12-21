@@ -4,7 +4,7 @@ Run-parts: execute scripts in a directory in lexical order with LSB status conve
 
 ## Overview
 
-`SigmaOS-run-parts` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-run-parts` — Run-parts: execute scripts in a directory in lexical order with LSB status conventions. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
