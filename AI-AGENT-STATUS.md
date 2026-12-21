@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-run-parts
 - **Description:** Run-parts: execute scripts in a directory in lexical order with LSB status conventions
-- **Implementation:** Rust crate — 3 source file(s), ~2319 LOC
+- **Implementation:** Rust — 3 source file(s), ~2319 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
 - **Last commit:** docs: normalize AGENTS.md title to repo name (2026-12-20)

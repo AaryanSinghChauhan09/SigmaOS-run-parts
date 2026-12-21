@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-run-parts` code, tests, manifests, or
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | "sigmaos-run-parts" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test
+- **Next Milestone:** runtime integration
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ 3a05db0; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
