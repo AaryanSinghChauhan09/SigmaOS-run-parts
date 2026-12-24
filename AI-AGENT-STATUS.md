@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~2319 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: expand README with usage, maturity, and agent guidance (2026-12-22)
-- **Working tree:** clean
+- **Last commit:** chore: declare GPL-3.0-or-later license in manifest (2026-12-23)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
